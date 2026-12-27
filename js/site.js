@@ -33,3 +33,11 @@ const pop=o=>{$('wapop').hidden=!o;$('wa-float').setAttribute('aria-expanded',o)
 $('wa-float').addEventListener('click',()=>pop($('wapop').hidden));
 document.addEventListener('click',e=>{if(!e.target.closest('#wa-float'))pop(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pop(false)});
+
+/* ---------- menu HP ---------- */
+{
+const b=$('burger'),m=$('menu'),buka=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',()=>buka(!m.classList.contains('open')));
+document.addEventListener('click',e=>{if(!e.target.closest('#hdr')||e.target.closest('#menu a'))buka(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')buka(false)});
+}
