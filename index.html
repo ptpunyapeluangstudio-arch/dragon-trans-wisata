@@ -88,8 +88,8 @@
 </div></section>
 
 <section class="band" id="rute"><div class="wrap">
-  <div class="head"><div><p class="kick">Contoh rute</p><h2>Mulai dari rute favorit</h2><p class="lead">Lengkap dengan susunan per hari. Tinggal sesuaikan tanggal dan peserta.</p></div><a class="btn ghost" href="paket.html">Semua paket</a></div>
-  <!--RUTE--><div class="pks"><a class="pk" href="paket/danau-toba.html" data-g="sumut"><div class="pic"><img src="img/danau-toba.jpg" alt="" loading="lazy"><span class=badge>Contoh 3 hari 2 malam</span></div><div class="in"><h3>Danau Toba &amp; Sumatera Utara</h3><p>Nikmati Danau Toba, Pulau Samosir dan alam pegunungan Karo dalam satu perjalanan dari Medan.</p><span class="go">Lihat detail</span></div></a><a class="pk" href="paket/berastagi-1-hari.html" data-g="sumut"><div class="pic"><img src="img/berastagi.jpg" alt="" loading="lazy"><span class=badge>Contoh 1 hari</span></div><div class="in"><h3>Berastagi &amp; Sipiso-piso</h3><p>Sehari di dataran tinggi Karo: pagoda, pasar buah dan air terjun, lalu pulang ke Medan.</p><span class="go">Lihat detail</span></div></a><a class="pk" href="paket/bukit-lawang-2-hari.html" data-g="sumut"><div class="pic"><img src="img/bukit-lawang.jpg" alt="" loading="lazy"><span class=badge>Contoh 2 hari 1 malam</span></div><div class="in"><h3>Bukit Lawang &amp; orangutan</h3><p>Masuk ke tepi Taman Nasional Gunung Leuser dan berkesempatan melihat orangutan Sumatera di alamnya.</p><span class="go">Lihat detail</span></div></a></div><!--/RUTE-->
+  <div class="head"><div><p class="kick">Contoh rute</p><h2>Mulai dari rute favorit</h2><p class="lead">Lengkap dengan susunan per hari. Tinggal sesuaikan tanggal dan peserta.</p></div><div class="acts"><a class="btn" href="paket.html#cari">Bantu saya memilih</a><a class="btn ghost" href="paket.html">Semua paket</a></div></div>
+  <!--RUTE--><div class="pks"><a class="pk" href="paket/danau-toba.html" data-g="sumut" data-cocok="2|dua keluarga grup|danau gunung"><div class="pic"><img src="img/danau-toba.jpg" alt="" loading="lazy"><span class=badge>Contoh 3 hari 2 malam</span></div><div class="in"><h3>Danau Toba &amp; Sumatera Utara</h3><p>Nikmati Danau Toba, Pulau Samosir dan alam pegunungan Karo dalam satu perjalanan dari Medan.</p><span class="go">Lihat detail</span></div></a><a class="pk" href="paket/berastagi-1-hari.html" data-g="sumut" data-cocok="1|dua keluarga grup|gunung"><div class="pic"><img src="img/berastagi.jpg" alt="" loading="lazy"><span class=badge>Contoh 1 hari</span></div><div class="in"><h3>Berastagi &amp; Sipiso-piso</h3><p>Sehari di dataran tinggi Karo: pagoda, pasar buah dan air terjun, lalu pulang ke Medan.</p><span class="go">Lihat detail</span></div></a><a class="pk" href="paket/bukit-lawang-2-hari.html" data-g="sumut" data-cocok="2|dua keluarga|hutan"><div class="pic"><img src="img/bukit-lawang.jpg" alt="" loading="lazy"><span class=badge>Contoh 2 hari 1 malam</span></div><div class="in"><h3>Bukit Lawang &amp; orangutan</h3><p>Masuk ke tepi Taman Nasional Gunung Leuser dan berkesempatan melihat orangutan Sumatera di alamnya.</p><span class="go">Lihat detail</span></div></a></div><!--/RUTE-->
 </div></section>
 
 <section class="band deals-band" id="sorotan"><div class="wrap sorot">
@@ -224,9 +224,14 @@ const V=[
   {u:'honda-brio',n:'Honda Brio',img:'brio.jpg',x:['5 kursi','Hatchback']},
 ];
 let svc='driver';
+$('rtabs').innerHTML=Object.keys(SV).map(k=>`<button type="button" data-s="${k}">${SV[k]}</button>`).join('');
+$('fleet').innerHTML=V.map(v=>`<article class="car"><div class="pic"><img class="photo" src="img/unit/${v.img}" alt="${v.n}" loading="lazy"></div><div class="in"><h3 class="notranslate">${v.n}</h3><div class="spec">${v.x.map(s=>`<span>${s}</span>`).join('')}<span data-svc-nama>${SV[svc]}</span>${''}</div><div class="row"><a class="btn" data-sewa="${v.n}" target="_blank" rel="noopener">Tanya harga</a><a class="btn line" href="rental/${v.u}.html">Detail<span class="vh"> ${v.n}</span></a></div></div></article>`).join('');
+// hanya mengubah yang perlu, supaya hasil Google Translate tidak hilang
 const drawRent=()=>{
-  $('rtabs').innerHTML=Object.keys(SV).map(k=>`<button type="button" aria-pressed="${k===svc}" data-s="${k}">${SV[k]}</button>`).join('');
-  $('fleet').innerHTML=V.map(v=>`<article class="car"><div class="pic"><img class="photo" src="img/unit/${v.img}" alt="${v.n}" loading="lazy"></div><div class="in"><h3 class="notranslate">${v.n}</h3><div class="spec">${[...v.x,SV[svc]].map(s=>`<span>${s}</span>`).join('')}</div><div class="row"><a class="btn" href="${waLink('rental',`saya mau sewa ${v.n} (${SV[svc].toLowerCase()}). Mohon info harga dan ketersediaannya.`)}" target="_blank" rel="noopener">Tanya harga</a><a class="btn line" href="rental/${v.u}.html">Detail<span class="vh"> ${v.n}</span></a></div></div></article>`).join('');
+  let nama;
+  $('rtabs').querySelectorAll('button').forEach(b=>{const p=b.dataset.s===svc;b.setAttribute('aria-pressed',p);if(p)nama=b.textContent});
+  document.querySelectorAll('[data-svc-nama]').forEach(e=>{e.textContent=nama});
+  document.querySelectorAll('[data-sewa]').forEach(a=>{a.href=waLink('rental',`saya mau sewa ${a.dataset.sewa} (${SV[svc].toLowerCase()}). Mohon info harga dan ketersediaannya.`)});
 };
 $('rtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){svc=b.dataset.s;drawRent()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){svc=a.dataset.svc;drawRent()}});
@@ -280,7 +285,8 @@ $('pesan').addEventListener('submit',e=>{
 /* ---------- tanya cepat: mengisi form pemesanan ---------- */
 const ST=[['map','Paket tour',P[0].t],['wheel','Mobil + sopir',NEED.rental[0]],['key','Lepas kunci',NEED.rental[1]],['plane','Antar-jemput',NEED.rental[2]]];
 let st=0;
-const drawST=()=>{$('stabs').innerHTML=ST.map(([i,t],n)=>`<button type="button" data-n="${n}" aria-pressed="${n===st}"><i>${ico(i)}</i>${t}</button>`).join('')};
+$('stabs').innerHTML=ST.map(([i,t],n)=>`<button type="button" data-n="${n}"><i>${ico(i)}</i>${t}</button>`).join('');
+const drawST=()=>$('stabs').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===st));
 $('stabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st=+b.dataset.n;drawST()}});
 drawST();
 $('finder').addEventListener('submit',e=>{e.preventDefault();$('b-int').value=ST[st][2];$('b-date').value=$('f-date').value;$('b-pax').value=$('f-pax').value;$('b-note').value='Lama: '+$('f-dur').value;$('pesan').scrollIntoView({behavior:calm});$('b-name').focus({preventScroll:true})});

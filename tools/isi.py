@@ -241,3 +241,43 @@ PRIVASI = [
 
 # urutan foto di galeri: (gambar, keterangan)
 GALERI = [("danau-toba", "Kaldera Danau Toba"), ("samosir", "Rumah Bolon, Samosir"), ("sipiso-piso", "Air Terjun Sipiso-piso"), ("bukit-lawang", "Orangutan, Bukit Lawang"), ("masjid-raya", "Masjid Raya Al-Mashun, Medan"), ("berastagi", "Taman Alam Lumbini, Berastagi"), ("toba-senja", "Senja di Danau Toba"), ("sibayak", "Gunung Sibayak"), ("lawang-sungai", "Sungai Bohorok, Bukit Lawang"), ("istana-maimun", "Istana Maimun, Medan"), ("toba-pagi", "Danau Toba dari ketinggian"), ("tjong-a-fie", "Tjong A Fie Mansion, Medan"), ("maimun-dalam", "Balairung Istana Maimun"), ("sipiso-lembah", "Lembah Sipiso-piso"), ("tuktuk", "Tuktuk, Pulau Samosir"), ("toba-caldera", "Kapal di Danau Toba"), ("singapura", "Marina Bay, Singapura"), ("merlion", "Merlion Park, Singapura")]
+
+# ---------- peta rute ----------
+# nama tempat: (bujur, lintang, nama, arah label, nama untuk Google Maps)
+TITIK = {
+ "medan": (98.672, 3.595, "Medan", "kanan", "Medan"),
+ "berastagi": (98.508, 3.194, "Berastagi", "kiri", "Berastagi"),
+ "sipiso": (98.520, 2.916, "Sipiso-piso", "kiri", "Air Terjun Sipiso-piso"),
+ "parapat": (98.934, 2.663, "Parapat", "kanan", "Parapat"),
+ "samosir": (98.775, 2.615, "Samosir", "kiri", "Tomok, Samosir"),
+ "lawang": (98.133, 3.546, "Bukit Lawang", "kiri", "Bukit Lawang"),
+}
+# urutan singgah tiap paket dan keterangannya; perjalanan selalu kembali ke Medan
+RUTE = {
+ "danau-toba": [("medan", "Berangkat"), ("berastagi", "Hari 1"), ("sipiso", "Hari 1"), ("parapat", "Hari 1"), ("samosir", "Hari 2")],
+ "danau-toba-2-hari": [("medan", "Berangkat"), ("parapat", "Hari 1"), ("samosir", "Hari 1")],
+ "berastagi-1-hari": [("medan", "Berangkat"), ("berastagi", "Pagi"), ("sipiso", "Siang")],
+ "bukit-lawang-2-hari": [("medan", "Berangkat"), ("lawang", "Hari 1")],
+ "sumatera-utara-lengkap": [("medan", "Berangkat"), ("lawang", "Hari 1"), ("berastagi", "Hari 2"), ("sipiso", "Hari 3"), ("parapat", "Hari 3"), ("samosir", "Hari 4")],
+ "keluarga-rombongan": [("medan", "Berangkat"), ("berastagi", "Hari 1"), ("parapat", "Hari 1"), ("samosir", "Hari 2")],
+}
+
+# ---------- pencari paket ----------
+CARI = [
+ ("lama", "Berapa lama?", [("1", "1 hari"), ("2", "2-3 hari"), ("4", "4 hari atau lebih")]),
+ ("siapa", "Pergi dengan siapa?", [("dua", "Sendiri atau berdua"), ("keluarga", "Keluarga"), ("grup", "Rombongan atau kantor")]),
+ ("suasana", "Ingin suasana apa?", [("danau", "Danau & budaya"), ("gunung", "Pegunungan sejuk"), ("hutan", "Hutan & satwa"), ("kota", "Kota & kuliner"), ("jauh", "Di luar Sumatera Utara")]),
+]
+COCOK = {
+ "danau-toba": ("2", "dua keluarga grup", "danau gunung"),
+ "danau-toba-2-hari": ("2", "dua keluarga", "danau"),
+ "berastagi-1-hari": ("1", "dua keluarga grup", "gunung"),
+ "bukit-lawang-2-hari": ("2", "dua keluarga", "hutan"),
+ "sumatera-utara-lengkap": ("4", "dua keluarga", "danau gunung hutan"),
+ "medan": ("1", "dua keluarga grup", "kota"),
+ "keluarga-rombongan": ("2 4", "keluarga grup", "danau gunung"),
+ "corporate-trip": ("1 2 4", "grup", "danau gunung"),
+ "private-open-trip": ("2 4", "dua", "danau hutan"),
+ "domestik": ("2 4", "dua keluarga grup", "jauh"),
+ "luar-negeri": ("2 4", "dua keluarga grup", "jauh"),
+}

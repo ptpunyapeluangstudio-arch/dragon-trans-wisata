@@ -387,3 +387,25 @@ body{top:0!important}body>.skiptranslate,#goog-gt-tt,[class^="VIpgJd-ZVi9od-aZ2w
 @media(max-width:360px){.lang i{display:none}#hdr .logo b{font-size:17px}#hdr .logo img{width:34px}}
 @media(max-width:480px){.btn{white-space:normal;text-align:center;line-height:1.25;padding-block:8px}}
 @media(min-width:1061px) and (max-width:1380px){header .wrap{gap:14px}nav{gap:15px;font-size:14px}header .btn{padding:0 15px;font-size:14px}header .btn::after{display:none}.lang{padding:0 10px}}
+/* bagikan */
+.bagi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}.bagi .btn{min-height:44px;padding:0 18px;font-size:14px}.bagi span{font-size:14px;overflow-wrap:anywhere}
+.btn.kaca{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);box-shadow:none}.btn.kaca:hover{background:rgba(255,255,255,.26)}
+/* peta rute */
+.peta{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);margin-top:14px}
+.peta .laut{fill:#d3e6f4}.peta .darat{fill:#eaf3ea;stroke:#b7ccd9;stroke-width:1.5}
+.peta path:not(.laut):not(.darat){fill:none;stroke-linecap:round;stroke-width:5}
+.peta .jalan{stroke:var(--green)}.peta .jalan2{stroke:var(--blue)}.peta .feri{stroke:var(--green);stroke-dasharray:.1 9}.peta .pulang{stroke:#7f93ab;stroke-width:3!important;stroke-dasharray:9 9}
+.peta circle{fill:#0b2447;stroke:#fff;stroke-width:3}
+.peta text{font:700 19px "DM Sans",sans-serif;fill:#0b2447;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.peta .no{font-size:14px;fill:#fff;stroke:none;text-anchor:middle}.peta .air{font-size:15px;font-weight:600;fill:#2c6a94;text-anchor:end;stroke:none}
+.rute ol{list-style:none;counter-reset:r;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rute li{counter-increment:r;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:99px;background:var(--soft);font-size:14px}.rute li::before{content:counter(r);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0b2447;color:#fff;font-weight:700;font-size:13px}.rute li span{color:var(--mute)}
+.legenda{display:flex;flex-wrap:wrap;gap:20px;font-size:15px!important;font-weight:600}.legenda span::before{content:"";display:inline-block;width:26px;height:5px;border-radius:9px;margin-right:9px;vertical-align:middle;background:var(--green)}.legenda .b::before{background:var(--blue)}
+/* pencari paket */
+.cari{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3.2vw,42px);scroll-margin-top:100px}
+.tanya{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}.cari fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-width:0}.cari legend{padding:0;margin-bottom:12px;font-weight:700}
+.cari label{position:relative;cursor:pointer}.cari input{position:absolute;inset:0;opacity:0;cursor:pointer}.cari label span{display:flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:22px;font-weight:600;font-size:14px}
+.cari label:hover span{border-color:var(--green)}.cari input:checked+span{background:var(--green);border-color:var(--green);color:#fff}.cari input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+#hasil>h3{margin:30px 0 16px;font-size:20px}.acts{display:flex;flex-wrap:wrap;gap:12px}#hasil .acts{margin-top:22px}
+.pk .pas{display:flex;flex-wrap:wrap;gap:6px}.pas span{padding:3px 10px;border-radius:99px;background:#e3f5ea;color:#116932;font-size:13px;font-weight:600}
+@media(max-width:860px){.tanya{grid-template-columns:1fr}}

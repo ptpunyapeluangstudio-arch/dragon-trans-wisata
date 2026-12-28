@@ -116,12 +116,56 @@ def crumb(t, induk=None):
 
 def chips(c): return f'<div class="chips">{"".join(f"<span>{e(x)}</span>" for x in c)}</div>' if c else ""
 
-def hero(t, lead, img, c=(), induk=None, h1=None, kecil=False):
+def hero(t, lead, img, c=(), induk=None, h1=None, kecil=False, bawah=""):
     return f'''<section class="dhero{" sm" if kecil else ""}"><img class="photo" src="img/{img}.jpg" alt="" fetchpriority="high"><div class="wrap">
   {crumb(t, induk)}
   <h1>{e(h1 or t)}</h1><p class="lead">{e(lead)}</p>
-  {chips(c)}
+  {chips(c)}{bawah}
 </div></section>'''
+
+def bagikan(path, t):
+    pesan = quote(f"Lihat paket {t} dari Dragon Trans Wisata: {SITE}{path}")
+    return f'<div class="bagi"><a class="btn white" href="https://wa.me/?text={pesan}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="btn kaca" type="button" data-salin="{SITE}{path}">Salin link</button><span role="status"><span hidden>Link tersalin</span></span></div>'
+
+PETA = json.load(open("tools/peta.json", encoding="utf-8"))
+def peta(jalur, judul, balik=True):
+    """Peta skematis. jalur: daftar (kelas warna, [nama titik]). Garis pantai dan danau dari Natural Earth."""
+    W, H = 600, 470
+    kunci = list(dict.fromkeys(k for _, ks in jalur for k in ks))
+    xs, ys = [TITIK[k][0] for k in kunci], [TITIK[k][1] for k in kunci]
+    h = max((max(ys) - min(ys)) * 1.42, (max(xs) - min(xs)) * 2.15 * H / W, .8)
+    cx, cy, k_ = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, H / h
+    xy = lambda x, y: ((x - cx) * k_ + W / 2, H / 2 - (y - cy) * k_)
+    d = lambda r: "M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in (xy(*q) for q in r)) + "Z"
+    def garis(a, b, lengkung, kelas):
+        (x1, y1), (x2, y2) = xy(*TITIK[a][:2]), xy(*TITIK[b][:2])
+        mx, my = (x1 + x2) / 2 - (y2 - y1) * lengkung, (y1 + y2) / 2 + (x2 - x1) * lengkung
+        return f'<path class="{kelas}" d="M{x1:.0f} {y1:.0f}Q{mx:.0f} {my:.0f} {x2:.0f} {y2:.0f}"/>'
+    s = ""
+    for kelas, ks in jalur:
+        if balik and ks[-1] != ks[0]:
+            pulang = ["samosir", "parapat", "medan"] if ks[-1] == "samosir" else [ks[-1], "medan"]
+            s += garis(pulang[-2], "medan", .03 if ("medan", pulang[-2]) in zip(ks, ks[1:]) else .16, "pulang")
+        # rute darat ke Parapat memutar di sisi timur danau
+        s += "".join(garis(a, b, -.3 if a == "sipiso" else -.2 if b == "parapat" else .1, "feri" if b == "samosir" else kelas) for a, b in zip(ks, ks[1:]))
+    t = ""
+    for n, k in enumerate(kunci, 1):
+        x, y = xy(*TITIK[k][:2]); arah = TITIK[k][3]
+        dx, dy, j = {"kanan": (19, 6, "start"), "kiri": (-19, 6, "end"), "bawah": (0, 38, "middle")}[arah]
+        t += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="13"/><text class="no" x="{x:.0f}" y="{y + 5:.0f}">{n}</text><text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{j}">{e(TITIK[k][2])}</text>'
+    lx, ly = xy(98.49, 2.75)
+    danau = f'<text class="air" x="{lx:.0f}" y="{ly:.0f}">Danau Toba</text>' if ly < H - 8 else ""
+    return f'<svg class="peta notranslate" translate="no" viewBox="0 0 {W} {H}" role="img" aria-label="{e(judul)}"><rect width="{W}" height="{H}" class="laut"/><path class="darat" d="{d(PETA["daratan"])}"/><path class="laut" d="{d(PETA["toba"])}"/>{s}{t}{danau}</svg>'
+
+def gmaps(ks, kembali=True):
+    n = [TITIK[k][4] + ", Sumatera Utara" for k in ks]
+    if kembali: n.append(n[0])
+    return "https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=" + quote(n[0]) + "&amp;destination=" + quote(n[-1]) + (("&amp;waypoints=" + quote("|".join(n[1:-1]))) if n[1:-1] else "")
+
+def rute(u):
+    r = RUTE[u]; ks = [k for k, _ in r]
+    daftar = "".join(f'<li><b class="notranslate">{e(TITIK[k][2])}</b><span>{e(x)}</span></li>' for k, x in r)
+    return f'<div class="rute">{peta([("jalan", ks)], "Peta rute: " + ", ".join(TITIK[k][2] for k in ks) + ", kembali ke Medan")}<ol>{daftar}</ol></div><p class="note">Peta skematis, garisnya bukan jalur jalan sebenarnya. Garis putus-putus menunjukkan perjalanan pulang{" dan titik-titik menunjukkan penyeberangan feri" if "samosir" in ks else ""}.</p><p><a class="btn ghost" href="{gmaps(ks)}" target="_blank" rel="noopener">Buka di Google Maps</a></p>'
 
 def ticks(items, cls="ticks"): return f'<ul class="{cls}">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
 def par(items): return "".join(f"<p>{e(i)}</p>" for i in items)
@@ -132,7 +176,7 @@ def head(k, h, lead="", kanan=""): return f'<div class="head"><div><p class="kic
 
 def kartu(href, img, t, x, label="", d=""):
     return f'<a class="pk" href="{href}"{d}><div class="pic"><img src="img/{img}.jpg" alt="" loading="lazy">{f"<span class=badge>{e(label)}</span>" if label else ""}</div><div class="in"><h3>{e(t)}</h3><p>{e(x)}</p><span class="go">Lihat detail</span></div></a>'
-def kpaket(u): p = P[u]; return kartu(f"paket/{u}.html", p["img"], p["t"], p["lead"], p["d"], f' data-g="{p["g"]}"')
+def kpaket(u): p = P[u]; return kartu(f"paket/{u}.html", p["img"], p["t"], p["lead"], p["d"], f' data-g="{p["g"]}" data-cocok="{"|".join(COCOK[u])}"')
 def grid(items): return f'<div class="pks">{"".join(items)}</div>'
 def tempat(keys, tanpa=None):
     s = ""
@@ -177,19 +221,23 @@ AJAK = '''<section class="band"><div class="wrap ajak"><div><h2>Belum menemukan 
 GRUP = [("semua", "Semua"), ("sumut", "Sumatera Utara"), ("kelompok", "Keluarga & grup"), ("jauh", "Domestik & luar negeri")]
 page("paket.html", "Paket Tour & Wisata", "Pilihan paket wisata Danau Toba, Berastagi, Bukit Lawang, Medan, domestik dan luar negeri. Rute dapat disesuaikan.", "img/danau-toba.jpg",
  hero("Paket tour & wisata", "Mulai dari rute siap pakai atau ceritakan keinginan Anda. Semuanya dapat disesuaikan.", "danau-toba", kecil=True)
+ + band('<form class="cari" id="cari" aria-label="Pencari paket"><p class="kick">Pencari paket</p><h2>Bantu saya memilih</h2><p class="lead">Jawab tiga pertanyaan singkat. Boleh dilewati bila belum yakin.</p><div class="tanya">'
+   + "".join(f'<fieldset><legend>{e(q)}</legend>' + "".join(f'<label><input type="radio" name="{n}" value="{v}" data-t="{e(t)}"><span>{e(t)}</span></label>' for v, t in o) + "</fieldset>" for n, q, o in CARI)
+   + '</div><div id="hasil" aria-live="polite" hidden><h3>Paket yang cocok untuk Anda</h3><div class="pks"></div><div class="acts"><a class="btn green" data-wa="tour" data-msg="saya sedang mencari paket wisata." target="_blank" rel="noopener">Tanya admin soal pilihan ini</a><button class="btn ghost" type="reset">Ulangi</button></div></div></form>', True)
  + band(f'<h2 class="vh">Daftar paket</h2><div class="tabs" id="saring" role="group" aria-label="Saring paket" style="margin-bottom:26px">{"".join(f"""<button type="button" data-g="{g}" aria-pressed="{str(g == "semua").lower()}">{e(t)}</button>""" for g, t in GRUP)}</div>' + grid([kpaket(p["u"]) for p in PAKET]) + '<p class="note" style="margin-top:20px">Lama perjalanan dan rute adalah contoh. Harga dan isi paket dikonfirmasi admin sesuai tanggal dan jumlah peserta.</p>') + AJAK)
 for p in PAKET:
     s = [sec("Tentang perjalanan ini", par(p["isi"]))]
     if p.get("opt"): s.append(sec("Pilih cara Anda berangkat", '<div class="opt">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in p["opt"]) + "</div>"))
     if p["stops"]: s.append(sec("Tempat yang bisa dikunjungi", tempat(p["stops"])))
     if p["days"]: s.append(sec("Contoh itinerary", '<p>Gambaran rute saja. Urutan, lama perjalanan dan tempat singgah disesuaikan dengan permintaan Anda.</p><ol class="days">' + "".join(f"<li><b>{e(a)}</b><h3>{e(b)}</h3><p>{e(c)}</p></li>" for a, b, c in p["days"]) + "</ol>"))
+    if p["u"] in RUTE: s.append(sec("Peta rute", rute(p["u"])))
     if p.get("siap"): s.append(sec("Siapkan sebelum konsultasi", ticks(p["siap"])))
     s.append(sec("Tanyakan sebelum memesan", "<p>Isi paket berbeda untuk setiap permintaan. Konfirmasikan kepada admin apa saja yang sudah termasuk.</p>" + ticks(TANYA_PAKET, "ticks ask")))
     s.append(sec("Tips perjalanan", ticks(p["tips"], "ticks one")))
     s.append(sec("Pertanyaan umum", faq(FAQ[2][1][:2] + FAQ[0][1][2:4])))
     lain = [x["u"] for x in PAKET if x["g"] == p["g"] and x is not p] + [x["u"] for x in PAKET if x["g"] != p["g"]]
     page(f'paket/{p["u"]}.html', p["t"] if p["t"].startswith("Tour") else "Paket " + p["t"], p["lead"], f'img/{p["img"]}.jpg',
-     hero(p["t"], p["lead"], p["img"], p["chips"], ("paket.html", "Paket tour")) + detail(s, form("tour", "Minta penawaran", "Saya mau tanya paket: " + p["t"], F_TOUR))
+     hero(p["t"], p["lead"], p["img"], p["chips"], ("paket.html", "Paket tour"), bawah=bagikan(f'paket/{p["u"]}.html', p["t"])) + detail(s, form("tour", "Minta penawaran", "Saya mau tanya paket: " + p["t"], F_TOUR))
      + band(head("Pilihan lain", "Paket lainnya", kanan='<a class="btn ghost" href="paket.html">Semua paket</a>') + grid([kpaket(u) for u in lain[:3]]), True))
 
 # ---------- rental ----------
@@ -248,7 +296,7 @@ page("panduan.html", "Panduan Perjalanan", "Panduan singkat sebelum berlibur ke 
  hero("Panduan", "Hal yang berguna diketahui sebelum Anda berangkat.", "sibayak", h1="Panduan perjalanan", kecil=True) + band('<h2 class="vh">Daftar panduan</h2>' + grid([kpan(a) for a in PANDUAN])) + AJAK)
 for a in PANDUAN:
     page(f'panduan/{a["u"]}.html', a["t"], a["d"], f'img/{a["img"]}.jpg', hero(a["t"], a["d"], a["img"], induk=("panduan.html", "Panduan"))
-     + '<div class="band"><article class="wrap baca">' + "".join(sec(h, par([t])) for h, t in a["isi"]) + '<p class="note" style="margin-top:32px">Waktu tempuh, cuaca dan aturan dapat berubah. Pastikan kembali menjelang keberangkatan.</p></article></div>'
+     + '<div class="band"><article class="wrap baca">' + (sec("Dua rute di peta", peta([("jalan", ["medan", "parapat"]), ("jalan2", ["medan", "berastagi", "sipiso", "parapat"])], "Peta dua rute dari Medan ke Danau Toba", False) + '<p class="legenda"><span class="a">Lewat Parapat</span><span class="b">Lewat Berastagi</span></p><p class="note">Peta skematis, garisnya bukan jalur jalan sebenarnya.</p>') if a["u"] == "medan-ke-danau-toba" else "") + "".join(sec(h, par([t])) for h, t in a["isi"]) + '<p class="note" style="margin-top:32px">Waktu tempuh, cuaca dan aturan dapat berubah. Pastikan kembali menjelang keberangkatan.</p></article></div>'
      + band(head("Paket terkait", "Siap berangkat?") + grid([kpaket(u) for u in a["paket"]]), True)
      + band(head("Baca juga", "Panduan lainnya") + grid([kpan(x) for x in PANDUAN if x is not a])))
 

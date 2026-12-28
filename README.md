@@ -11,5 +11,9 @@ Tayang di https://ptpunyapeluangstudio-arch.github.io/dragon-trans-wisata/ (GitH
 - **Bahasa:** `BAHASA` di `tools/buat-halaman.py`. Terjemahan memakai Google Translate (kode di akhir `js/site.js`); nama merek dan mobil diberi kelas `notranslate`.
 - **Warna:** `--blue` (navy) dan `--green` di awal `css/style.css`.
 
+## Fitur paket
+- **Pencari paket:** pertanyaan `CARI` dan kecocokan tiap paket `COCOK` di `tools/isi.py`. Paket baru wajib ditambahkan ke `COCOK`.
+- **Peta rute:** `TITIK` dan `RUTE` di `tools/isi.py`. Bentuk pantai dan danau (`tools/peta.json`) dari Natural Earth, domain publik.
+
 ## Foto
 Foto destinasi berasal dari Wikimedia Commons dan wajib menyertakan kredit. Datanya di `tools/foto.json` dan tampil di `kredit-foto.html`; perbarui bila foto diganti.
