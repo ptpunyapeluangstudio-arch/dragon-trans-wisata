@@ -6,6 +6,7 @@
 Header, footer dan kartu panduan di index.html ikut diperbarui.
 """
 import html, json, os, re, sys
+from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(__file__))
 from isi import *
 
@@ -27,7 +28,7 @@ def logo():
 
 def header(aktif, pesan):
     a = lambda u, t, c="": f'<a href="{u}"{c}{" aria-current=page" if u == aktif else ""}>{e(t)}</a>'
-    return f'''<div class="topbar"><span><i data-i="plane"></i>Antar-jemput Bandara Kualanamu</span><span><i data-i="shield"></i>Melayani sejak 2016</span><span><i data-i="car"></i>Rental mobil</span><span><i data-i="map"></i>Paket tour domestik &amp; luar negeri</span></div>
+    return f'''<div class="topbar" role="region" aria-label="Info singkat"><span><i data-i="plane"></i>Antar-jemput Bandara Kualanamu</span><span><i data-i="shield"></i>Melayani sejak 2016</span><span><i data-i="car"></i>Rental mobil</span><span><i data-i="map"></i>Paket tour domestik &amp; luar negeri</span></div>
 <header id="hdr"><div class="wrap">
   {logo()}
   <nav id="menu" aria-label="Menu utama">{"".join(a(u, t) for u, t in MENU)}{"".join(a(u, t, ' class="mo"') for u, t in LAIN)}</nav>
@@ -40,9 +41,9 @@ def footer():
     return f'''<footer class="band"><div class="wrap">
   <div>{logo()}<p style="margin-top:14px">PT Dragon Trans Wisata Medan. Jasa rental mobil dan perjalanan wisata di Kota Medan, Sumatera Utara, sejak 2016.</p>
   <ul class="fc"><li><a data-wa="rental" data-msg="saya mau tanya rental mobil." target="_blank" rel="noopener">Rental mobil: 0813-2211-2806</a></li><li><a data-wa="tour" data-msg="saya mau tanya paket tour &amp; wisata." target="_blank" rel="noopener">Paket tour: 0821-6769-6575</a></li><li><a href="https://www.instagram.com/dragon_trans_wisata/" target="_blank" rel="noopener">IG @dragon_trans_wisata</a></li><li><a href="https://www.tiktok.com/@dragontranswisata" target="_blank" rel="noopener">TikTok @dragontranswisata</a></li><li>Facebook: Dragon Trans &amp; Tour</li></ul></div>
-  <div><h4>Layanan</h4><ul>{li([(f"layanan/{l['u']}.html", l["t"]) for l in LAYANAN])}{li([("paket.html", "Paket tour & wisata")])}</ul></div>
-  <div><h4>Destinasi</h4><ul>{li([(f"destinasi/{d['u']}.html", d["t"]) for d in DESTINASI])}</ul></div>
-  <div><h4>Informasi</h4><ul>{li([("tentang.html", "Tentang kami")] + LAIN + [("syarat.html", "Syarat pemesanan"), ("privasi.html", "Kebijakan privasi"), ("kontak.html", "Kontak")])}</ul></div>
+  <div><h2>Layanan</h2><ul>{li([(f"layanan/{l['u']}.html", l["t"]) for l in LAYANAN])}{li([("paket.html", "Paket tour & wisata")])}</ul></div>
+  <div><h2>Destinasi</h2><ul>{li([(f"destinasi/{d['u']}.html", d["t"]) for d in DESTINASI])}</ul></div>
+  <div><h2>Informasi</h2><ul>{li([("tentang.html", "Tentang kami")] + LAIN + [("syarat.html", "Syarat pemesanan"), ("privasi.html", "Kebijakan privasi"), ("kontak.html", "Kontak")])}</ul></div>
 </div>
 <div class="copy"><span>© 2026 PT Dragon Trans Wisata Medan. Semua hak dilindungi.</span><a href="kredit-foto.html">Kredit foto</a></div>
 </footer>
@@ -50,6 +51,12 @@ def footer():
 <div class="wapop" id="wapop" hidden><b>Chat WhatsApp</b><a data-wa="rental" data-msg="saya mau tanya rental mobil." target="_blank" rel="noopener">Rental Mobil</a><a data-wa="tour" data-msg="saya mau tanya paket tour &amp; wisata." target="_blank" rel="noopener">Paket Tour &amp; Wisata</a></div>
 <button class="wa" id="wa-float" type="button" aria-label="Chat WhatsApp" aria-expanded="false" aria-controls="wapop"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">{WA_PATH}</svg></button>
 '''
+
+NOMOR = dict(re.findall(r"(rental|tour):\{n:'(\d+)'", open("js/site.js", encoding="utf-8").read()))
+def wa(s):
+    """Isi href tombol WhatsApp supaya tetap berfungsi tanpa JavaScript."""
+    s = re.sub(r'(<a\b[^>]*?) href="https://wa\.me/[^"]*"([^>]*data-wa=)', r"\1\2", s)
+    return re.sub(r'data-wa="(\w+)" data-msg="([^"]*)"(?: href="https://wa\.me/[^"]*")?', lambda m: f'{m[0].split(" href=")[0]} href="https://wa.me/{NOMOR[m[1]]}?text={quote("Halo Dragon Trans Wisata, " + html.unescape(m[2]))}"', s)
 
 FONT = re.search(r'<link rel="preconnect".*?rel="stylesheet">', open("index.html", encoding="utf-8").read(), re.S)[0]
 
@@ -94,7 +101,7 @@ def page(path, title, desc, img, body, noindex=False, akar=None):
 </html>
 '''
     if dalam: os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, "w", encoding="utf-8").write(out)
+    open(path, "w", encoding="utf-8").write(wa(out))
     if not noindex: HALAMAN.append(path)
 
 # ---------- potongan ----------
@@ -139,20 +146,20 @@ F_TOUR = '''<div class="row"><label>Tanggal mulai<input type="date" data-l="Tang
     <label>Lama perjalanan<select data-l="Lama"><option>Belum tahu</option><option>1 hari</option><option>2 hari</option><option>3 hari</option><option>4 hari</option><option>5+ hari</option></select></label>
     <label>Catatan<textarea rows="3" data-l="Catatan" placeholder="Tujuan, titik jemput atau permintaan khusus"></textarea></label>'''
 LAMA = '<div class="row"><label>Tanggal mulai<input type="date" data-l="Tanggal mulai"></label><label>Lama sewa<select data-l="Lama sewa"><option>1 hari</option><option>2 hari</option><option>3 hari</option><option>4-6 hari</option><option>Mingguan</option><option>Bulanan</option></select></label></div>'
-LOKASI = '''<label>Lokasi jemput / antar<input data-l="Lokasi" placeholder="Contoh: Bandara Kualanamu"></label>
-    <label>Tujuan<input data-l="Tujuan" placeholder="Contoh: Medan kota, Berastagi"></label>'''
+LOKASI = '''<label>Lokasi jemput / antar<input type="text" data-l="Lokasi" placeholder="Contoh: Bandara Kualanamu"></label>
+    <label>Tujuan<input type="text" data-l="Tujuan" placeholder="Contoh: Medan kota, Berastagi"></label>'''
 F_MOBIL = '<label>Layanan<select data-l="Layanan"><option>Dengan sopir</option><option>Lepas kunci</option><option>Antar-jemput bandara / hotel</option></select></label>\n    ' + LAMA + LOKASI
 PILIH = f'<label>Mobil<select data-l="Mobil"><option>Sesuai saran admin</option>{"".join(f"<option>{m["n"]}</option>" for m in MOBIL)}</select></label>'
 F_BANDARA = '''<label>Keperluan<select data-l="Keperluan"><option>Dijemput dari bandara</option><option>Diantar ke bandara</option><option>Antar dan jemput</option></select></label>
     <div class="row"><label>Tanggal<input type="date" data-l="Tanggal"></label><label>Jam tiba / terbang<input type="time" data-l="Jam"></label></div>
-    <div class="row"><label>No. penerbangan<input data-l="No. penerbangan"></label><label>Jumlah orang<input type="number" min="1" value="2" data-l="Jumlah orang"></label></div>
-    <label>Alamat jemput / tujuan<input data-l="Alamat" placeholder="Hotel, alamat rumah atau kota"></label>'''
+    <div class="row"><label>No. penerbangan<input type="text" data-l="No. penerbangan"></label><label>Jumlah orang<input type="number" min="1" value="2" data-l="Jumlah orang"></label></div>
+    <label>Alamat jemput / tujuan<input type="text" data-l="Alamat" placeholder="Hotel, alamat rumah atau kota"></label>'''
 
 def form(k, judul, subject, fields, bungkus=True):
     f = f'''<form class="book" id="ask"{f' data-k="{k}"' if k else ""} data-subject="{e(subject)}">
     <h2>{judul}</h2>
     <p class="note" style="margin:0">Pesan Anda terbuka di WhatsApp untuk dikirim ke admin.</p>
-    <label>Nama<input id="a-name" required autocomplete="name" placeholder="Nama lengkap"></label>
+    <label>Nama<input type="text" id="a-name" required autocomplete="name" placeholder="Nama lengkap"></label>
     {fields}
     <button class="btn" type="submit">Kirim lewat WhatsApp</button>
     <div class="msg" id="a-msg" role="status"></div>
@@ -166,7 +173,7 @@ AJAK = '''<section class="band"><div class="wrap ajak"><div><h2>Belum menemukan 
 GRUP = [("semua", "Semua"), ("sumut", "Sumatera Utara"), ("kelompok", "Keluarga & grup"), ("jauh", "Domestik & luar negeri")]
 page("paket.html", "Paket Tour & Wisata", "Pilihan paket wisata Danau Toba, Berastagi, Bukit Lawang, Medan, domestik dan luar negeri. Rute dapat disesuaikan.", "img/danau-toba.jpg",
  hero("Paket tour & wisata", "Mulai dari rute siap pakai atau ceritakan keinginan Anda. Semuanya dapat disesuaikan.", "danau-toba", kecil=True)
- + band(f'<div class="tabs" id="saring" role="group" aria-label="Saring paket" style="margin-bottom:26px">{"".join(f"""<button type="button" data-g="{g}" aria-pressed="{str(g == "semua").lower()}">{e(t)}</button>""" for g, t in GRUP)}</div>' + grid([kpaket(p["u"]) for p in PAKET]) + '<p class="note" style="margin-top:20px">Lama perjalanan dan rute adalah contoh. Harga dan isi paket dikonfirmasi admin sesuai tanggal dan jumlah peserta.</p>') + AJAK)
+ + band(f'<h2 class="vh">Daftar paket</h2><div class="tabs" id="saring" role="group" aria-label="Saring paket" style="margin-bottom:26px">{"".join(f"""<button type="button" data-g="{g}" aria-pressed="{str(g == "semua").lower()}">{e(t)}</button>""" for g, t in GRUP)}</div>' + grid([kpaket(p["u"]) for p in PAKET]) + '<p class="note" style="margin-top:20px">Lama perjalanan dan rute adalah contoh. Harga dan isi paket dikonfirmasi admin sesuai tanggal dan jumlah peserta.</p>') + AJAK)
 for p in PAKET:
     s = [sec("Tentang perjalanan ini", par(p["isi"]))]
     if p.get("opt"): s.append(sec("Pilih cara Anda berangkat", '<div class="opt">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in p["opt"]) + "</div>"))
@@ -182,7 +189,7 @@ for p in PAKET:
      + band(head("Pilihan lain", "Paket lainnya", kanan='<a class="btn ghost" href="paket.html">Semua paket</a>') + grid([kpaket(u) for u in lain[:3]]), True))
 
 # ---------- rental ----------
-tabel = '<div class="tblw" tabindex="0" role="region" aria-label="Perbandingan mobil"><table class="tbl"><thead><tr><th>Mobil</th><th>Kursi</th><th>Tipe</th><th>Nyaman untuk</th><th>Cocok untuk</th></tr></thead><tbody>' + "".join(f'<tr><th scope="row"><a href="rental/{m["u"]}.html">{m["n"]}</a></th><td>{m["kursi"]}</td><td>{m["tipe"]}</td><td>{m["nyaman"]}</td><td>{e(m["cocok"][0])}, {e(m["cocok"][1][0].lower() + m["cocok"][1][1:])}</td></tr>' for m in MOBIL) + "</tbody></table></div>"
+tabel = '<div class="tblw" tabindex="0" role="region" aria-label="Perbandingan mobil"><table class="tbl"><thead><tr><th scope="col">Mobil</th><th scope="col">Kursi</th><th scope="col">Tipe</th><th scope="col">Nyaman untuk</th><th scope="col">Cocok untuk</th></tr></thead><tbody>' + "".join(f'<tr><th scope="row"><a href="rental/{m["u"]}.html">{m["n"]}</a></th><td>{m["kursi"]}</td><td>{m["tipe"]}</td><td>{m["nyaman"]}</td><td>{e(m["cocok"][0])}, {e(m["cocok"][1][0].lower() + m["cocok"][1][1:])}</td></tr>' for m in MOBIL) + "</tbody></table></div>"
 page("rental-mobil.html", "Rental Mobil Medan", "Sewa mobil di Medan dengan sopir atau lepas kunci. Harian, mingguan dan bulanan, termasuk antar-jemput bandara.", "img/unit/innova.jpg",
  hero("Rental mobil", "Dengan sopir atau lepas kunci, untuk harian, mingguan maupun bulanan.", "toba-caldera", ["Dengan sopir", "Lepas kunci", "Antar-jemput bandara"], h1="Rental mobil di Medan", kecil=True)
  + band(head("Pilihan mobil", "Pilih sesuai jumlah penumpang") + f'<div class="fleet">{"".join(kmobil(m) for m in MOBIL)}</div>' + NOTE)
@@ -222,7 +229,7 @@ for l in LAYANAN:
 kdes = lambda d: kartu(f'destinasi/{d["u"]}.html', d["img"], d["t"], d["lead"], d["chips"][0])
 page("destinasi.html", "Destinasi Wisata Sumatera Utara", "Danau Toba, Samosir, Berastagi, Bukit Lawang dan Kota Medan: tempat menarik, tips dan paket perjalanannya.", "img/samosir.jpg",
  hero("Destinasi", "Danau, gunung, hutan dan kota tua. Semuanya bisa dimulai dari Medan.", "samosir", h1="Destinasi Sumatera Utara", kecil=True)
- + band(grid([kdes(d) for d in DESTINASI] + [kartu("paket/domestik.html", "gili-sekotong", "Tujuan lain", "Ingin ke daerah lain di Indonesia atau ke luar negeri? Sebutkan tujuannya.", "Sesuai permintaan")]) + '<p class="note" style="margin-top:20px">Waktu tempuh adalah perkiraan dan bergantung pada rute serta lalu lintas.</p>') + AJAK)
+ + band('<h2 class="vh">Daftar destinasi</h2>' + grid([kdes(d) for d in DESTINASI] + [kartu("paket/domestik.html", "borobudur", "Tujuan lain", "Ingin ke daerah lain di Indonesia atau ke luar negeri? Sebutkan tujuannya.", "Sesuai permintaan")]) + '<p class="note" style="margin-top:20px">Waktu tempuh adalah perkiraan dan bergantung pada rute serta lalu lintas.</p>') + AJAK)
 for d in DESTINASI:
     page(f'destinasi/{d["u"]}.html', "Wisata " + d["t"], d["lead"], f'img/{d["img"]}.jpg',
      hero(d["t"], d["lead"], d["img"], d["chips"], ("destinasi.html", "Destinasi")) + detail([
@@ -234,7 +241,7 @@ for d in DESTINASI:
 # ---------- panduan ----------
 kpan = lambda a: kartu(f'panduan/{a["u"]}.html', a["img"], a["t"], a["d"]).replace("Lihat detail", "Baca panduan")
 page("panduan.html", "Panduan Perjalanan", "Panduan singkat sebelum berlibur ke Sumatera Utara: rute, sewa mobil dan persiapan.", "img/sibayak.jpg",
- hero("Panduan", "Hal yang berguna diketahui sebelum Anda berangkat.", "sibayak", h1="Panduan perjalanan", kecil=True) + band(grid([kpan(a) for a in PANDUAN])) + AJAK)
+ hero("Panduan", "Hal yang berguna diketahui sebelum Anda berangkat.", "sibayak", h1="Panduan perjalanan", kecil=True) + band('<h2 class="vh">Daftar panduan</h2>' + grid([kpan(a) for a in PANDUAN])) + AJAK)
 for a in PANDUAN:
     page(f'panduan/{a["u"]}.html', a["t"], a["d"], f'img/{a["img"]}.jpg', hero(a["t"], a["d"], a["img"], induk=("panduan.html", "Panduan"))
      + '<div class="band"><article class="wrap baca">' + "".join(sec(h, par([t])) for h, t in a["isi"]) + '<p class="note" style="margin-top:32px">Waktu tempuh, cuaca dan aturan dapat berubah. Pastikan kembali menjelang keberangkatan.</p></article></div>'
@@ -268,8 +275,8 @@ page("tanya-jawab.html", "Tanya Jawab", "Jawaban seputar pemesanan, rental mobil
 
 page("galeri.html", "Galeri Foto", "Foto Danau Toba, Samosir, Berastagi, Bukit Lawang dan Kota Medan.", "img/samosir.jpg",
  hero("Galeri", "Sekilas tempat yang bisa Anda kunjungi.", "toba-senja", h1="Galeri foto", kecil=True)
- + band('<div class="gal">' + "".join(f'<button type="button" data-src="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(t)}" loading="lazy"><span>{e(t)}</span></button>' for i, t in GALERI) + '</div><p class="note" style="margin-top:20px">Foto destinasi sebagai ilustrasi. Sumbernya ada di <a href="kredit-foto.html">kredit foto</a>.</p>')
- + '<dialog class="lb" id="lb" aria-label="Foto"><button type="button" id="lb-x" aria-label="Tutup">×</button><img alt=""><p></p></dialog>' + AJAK)
+ + band('<div class="gal">' + "".join(f'<button type="button" data-src="img/{i}.jpg"><img src="img/{i}.jpg" alt="" loading="lazy"><span>{e(t)}</span></button>' for i, t in GALERI) + '</div><p class="note" style="margin-top:20px">Foto destinasi sebagai ilustrasi. Sumbernya ada di <a href="kredit-foto.html">kredit foto</a>.</p>')
+ + '<dialog class="lb" id="lb" aria-label="Foto"><button type="button" id="lb-x" aria-label="Tutup">×</button><img src="img/danau-toba.jpg" alt="" loading="lazy"><p></p></dialog>' + AJAK)
 
 def teks(path, judul, lead, data):
     page(path, judul, lead, "img/danau-toba.jpg", f'<section class="carhero polos"><div class="wrap">{crumb(judul)}<h1>{e(judul)}</h1><p class="lead">{e(lead)}</p></div></section><div class="band"><div class="wrap baca">' + "".join(sec(h, '<ul class="butir">' + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>") for h, xs in data) + '<p style="margin-top:36px"><a class="btn" href="kontak.html">Tanya admin</a></p></div></div>')
@@ -287,12 +294,12 @@ page("404.html", "Halaman tidak ditemukan", "Halaman yang Anda cari tidak ada.",
 def ganti(s, awal, akhir, baru):
     i = s.index(awal); j = s.index(akhir, i) + len(akhir)
     return s[:i] + baru + s[j:]
-idx = ganti(idx, '<div class="topbar">', "</header>", header("index.html", "#pesan").replace('href="index.html"', 'href="./"'))
+idx = ganti(idx, '<div class="topbar"', "</header>", header("index.html", "#pesan").replace('href="index.html"', 'href="./"'))
 i = idx.index('<footer class="band">'); j = idx.index('<script src="js/site.js">')
 idx = idx[:i] + footer().replace('href="index.html"', 'href="./"') + "\n" + idx[j:]
 idx = ganti(idx, "<!--PANDUAN-->", "<!--/PANDUAN-->", "<!--PANDUAN-->" + grid([kpan(a) for a in PANDUAN]) + "<!--/PANDUAN-->")
 idx = ganti(idx, "<!--RUTE-->", "<!--/RUTE-->", "<!--RUTE-->" + grid([kpaket(u) for u in ("danau-toba", "berastagi-1-hari", "bukit-lawang-2-hari")]) + "<!--/RUTE-->")
-open("index.html", "w", encoding="utf-8").write(idx)
+open("index.html", "w", encoding="utf-8").write(wa(idx))
 
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in [""] + HALAMAN) + "</urlset>\n")
 print(len(HALAMAN) + 2, "halaman termasuk beranda dan 404")

@@ -231,7 +231,7 @@ form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 footer{background:var(--soft);color:var(--mute);padding-bottom:0}
 footer .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:30px}
-footer h4{margin:0 0 12px;color:var(--ink);font-size:16px}
+footer h2{font-family:inherit;line-height:1.4;letter-spacing:0;font-weight:700;margin:0 0 12px;color:var(--ink);font-size:16px}
 footer p,footer li{font-size:15px;margin:0 0 8px}footer ul{list-style:none;padding:0;margin:0}
 footer a{text-decoration:none}footer a:hover{color:var(--blue)}
 .soc{display:flex;gap:10px;margin-top:16px}.soc span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);font-size:13px;font-weight:700;color:#fff}
@@ -362,3 +362,4 @@ i[data-i] svg{display:block}
 a.ds{text-decoration:none}a.ds:hover b{text-decoration:underline}.biz .tl{margin-top:14px;font-weight:700;color:var(--blue)}.btn.ghost{border:1px solid var(--line)}
 @media(max-width:480px){header .btn{display:none}.burger{margin-inline-start:auto}}
 .dhero img[src*="samosir"]{object-position:50% 78%}
+footer.band{padding-bottom:0}

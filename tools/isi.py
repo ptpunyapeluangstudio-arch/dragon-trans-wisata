@@ -90,7 +90,7 @@ PAKET = [
   opt=[("Private trip", "Khusus rombongan Anda. Tanggal, rute dan waktu singgah lebih leluasa diatur."), ("Open trip", "Bergabung dengan peserta lain pada jadwal yang tersedia. Cocok bila Anda berangkat sendiri atau berdua.")],
   stops=["toba", "sipiso", "samosir", "lawang"], days=[],
   tips=["Tanyakan jadwal open trip terdekat kepada admin", "Untuk open trip, datang tepat waktu ke titik kumpul", "Untuk private trip, kirim daftar tempat yang ingin dikunjungi"]),
- dict(u="domestik", g="jauh", t="Wisata domestik", d="Sesuai permintaan", img="gili-sekotong", chips=["Berbagai daerah di Indonesia", "Keluarga atau rombongan", "Itinerary custom"],
+ dict(u="domestik", g="jauh", t="Wisata domestik", d="Sesuai permintaan", img="borobudur", chips=["Berbagai daerah di Indonesia", "Keluarga atau rombongan", "Itinerary custom"],
   lead="Liburan ke berbagai destinasi Indonesia, dirancang sesuai waktu dan minat Anda.",
   isi=["Ingin pantai, pegunungan atau wisata budaya? Sampaikan suasana liburan yang Anda cari, dan kami bantu pilihkan tujuan serta susunan perjalanannya."],
   stops=[], days=[],

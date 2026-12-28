@@ -19,7 +19,7 @@ if(s)s.addEventListener('click',e=>{
 });
 const d=$('lb');
 if(d){
-  document.querySelectorAll('.gal button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');d.querySelector('img').src=i.src;d.querySelector('img').alt=i.alt;d.querySelector('p').textContent=i.alt;d.showModal()}));
+  document.querySelectorAll('.gal button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');d.querySelector('img').src=i.src;const t=b.textContent.trim();d.querySelector('img').alt=t;d.querySelector('p').textContent=t;d.showModal()}));
   $('lb-x').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
