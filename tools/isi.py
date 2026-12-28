@@ -235,7 +235,7 @@ SYARAT = [
 PRIVASI = [
  ("Data yang Anda isi", ["Form di website ini hanya menyusun pesan WhatsApp di perangkat Anda. Isinya tidak disimpan di website.", "Data baru kami terima setelah Anda menekan tombol kirim di WhatsApp."]),
  ("Penggunaan data", ["Data dipakai untuk menjawab pertanyaan, menyiapkan penawaran dan memproses pesanan.", "Untuk menjalankan pesanan, data yang diperlukan dapat dibagikan kepada pihak terkait seperti sopir, hotel atau penyedia transportasi."]),
- ("Layanan pihak ketiga", ["Website ini dihosting di GitHub Pages dan memuat huruf dari Google Fonts. Keduanya dapat menerima data teknis seperti alamat IP.", "Percakapan di WhatsApp mengikuti kebijakan privasi WhatsApp.", "Website ini tidak memasang iklan atau pelacak pengunjung."]),
+ ("Layanan pihak ketiga", ["Website ini dihosting di GitHub Pages dan memuat huruf dari Google Fonts. Keduanya dapat menerima data teknis seperti alamat IP.", "Bila Anda memilih bahasa lain, halaman diterjemahkan oleh Google Translate. Google menerima teks halaman dan data teknis, dan pilihan bahasa disimpan dalam cookie.", "Percakapan di WhatsApp mengikuti kebijakan privasi WhatsApp.", "Website ini tidak memasang iklan atau pelacak pengunjung."]),
  ("Pertanyaan", ["Untuk bertanya atau meminta penghapusan data percakapan, hubungi kami lewat WhatsApp."]),
 ]
 

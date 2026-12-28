@@ -8,6 +8,7 @@ Tayang di https://ptpunyapeluangstudio-arch.github.io/dragon-trans-wisata/ (GitH
 - **Beranda:** `index.html`. Header, footer, contoh rute dan panduan di dalamnya diisi oleh skrip yang sama.
 - **Menu, footer dan tata letak halaman:** `tools/buat-halaman.py`.
 - **Nomor WhatsApp:** `WA` di `js/site.js`, plus teks nomor di `index.html`, `tools/isi.py` dan `tools/buat-halaman.py`.
+- **Bahasa:** `BAHASA` di `tools/buat-halaman.py`. Terjemahan memakai Google Translate (kode di akhir `js/site.js`); nama merek dan mobil diberi kelas `notranslate`.
 - **Warna:** `--blue` (navy) dan `--green` di awal `css/style.css`.
 
 ## Foto

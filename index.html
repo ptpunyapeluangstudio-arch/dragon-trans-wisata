@@ -19,9 +19,10 @@
 
 <div class="topbar" role="region" aria-label="Info singkat"><span><i data-i="plane"></i>Antar-jemput Bandara Kualanamu</span><span><i data-i="shield"></i>Melayani sejak 2016</span><span><i data-i="car"></i>Rental mobil</span><span><i data-i="map"></i>Paket tour domestik &amp; luar negeri</span></div>
 <header id="hdr"><div class="wrap">
-  <a class="logo" href="./"><img src="img/logo-mark.svg" width="58" height="44" alt=""><span><b>Dragon Trans <em>Wisata</em></b><small>TOUR &amp; RENTAL MEDAN</small></span></a>
+  <a class="logo notranslate" translate="no" href="./"><img src="img/logo-mark.svg" width="58" height="44" alt=""><span><b>Dragon Trans <em>Wisata</em></b><small>TOUR &amp; RENTAL MEDAN</small></span></a>
   <nav id="menu" aria-label="Menu utama"><a href="./" aria-current=page>Beranda</a><a href="layanan.html">Layanan</a><a href="paket.html">Paket tour</a><a href="rental-mobil.html">Rental mobil</a><a href="destinasi.html">Destinasi</a><a href="tentang.html">Tentang</a><a href="kontak.html">Kontak</a><a href="galeri.html" class="mo">Galeri</a><a href="panduan.html" class="mo">Panduan</a><a href="tanya-jawab.html" class="mo">Tanya jawab</a></nav>
-  <a class="btn arr" href="#pesan">Pesan<span class="hs">&nbsp;sekarang</span></a>
+  <a class="btn arr" href="#pesan">Pesan sekarang</a>
+  <div class="lang notranslate" translate="no"><i data-i="globe"></i><b id="lang-kode">ID</b><select id="lang" aria-label="Bahasa / Language"><option value="id">Indonesia</option><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option><option value="nl">Nederlands</option></select></div>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <main>
@@ -43,7 +44,7 @@
 <form class="search" id="finder" aria-label="Tanya cepat">
   <div class="stabs" id="stabs" role="group" aria-label="Jenis layanan"></div>
   <label><span><i data-i="cal"></i>Tanggal mulai</span><input id="f-date" type="date"></label>
-  <label><span><i data-i="clock"></i>Lama</span><select id="f-dur"><option>1 hari</option><option>2 hari</option><option selected>3 hari</option><option>4 hari</option><option>5+ hari</option><option>Mingguan</option><option>Bulanan</option></select></label>
+  <label><span><i data-i="clock"></i>Lama</span><select id="f-dur"><option value="1 hari">1 hari</option><option value="2 hari">2 hari</option><option selected value="3 hari">3 hari</option><option value="4 hari">4 hari</option><option value="5+ hari">5+ hari</option><option value="Mingguan">Mingguan</option><option value="Bulanan">Bulanan</option></select></label>
   <label><span><i data-i="users"></i>Jumlah orang</span><input id="f-pax" type="number" min="1" value="2"></label>
   <button class="btn green arr" type="submit">Lanjut isi pesanan</button>
 </form>
@@ -91,7 +92,12 @@
   <!--RUTE--><div class="pks"><a class="pk" href="paket/danau-toba.html" data-g="sumut"><div class="pic"><img src="img/danau-toba.jpg" alt="" loading="lazy"><span class=badge>Contoh 3 hari 2 malam</span></div><div class="in"><h3>Danau Toba &amp; Sumatera Utara</h3><p>Nikmati Danau Toba, Pulau Samosir dan alam pegunungan Karo dalam satu perjalanan dari Medan.</p><span class="go">Lihat detail</span></div></a><a class="pk" href="paket/berastagi-1-hari.html" data-g="sumut"><div class="pic"><img src="img/berastagi.jpg" alt="" loading="lazy"><span class=badge>Contoh 1 hari</span></div><div class="in"><h3>Berastagi &amp; Sipiso-piso</h3><p>Sehari di dataran tinggi Karo: pagoda, pasar buah dan air terjun, lalu pulang ke Medan.</p><span class="go">Lihat detail</span></div></a><a class="pk" href="paket/bukit-lawang-2-hari.html" data-g="sumut"><div class="pic"><img src="img/bukit-lawang.jpg" alt="" loading="lazy"><span class=badge>Contoh 2 hari 1 malam</span></div><div class="in"><h3>Bukit Lawang &amp; orangutan</h3><p>Masuk ke tepi Taman Nasional Gunung Leuser dan berkesempatan melihat orangutan Sumatera di alamnya.</p><span class="go">Lihat detail</span></div></a></div><!--/RUTE-->
 </div></section>
 
-<section class="band deals-band" id="sewa"><div class="wrap">
+<section class="band deals-band" id="sorotan"><div class="wrap sorot">
+  <img class="kuas" src="img/sipiso-lembah.jpg" width="1280" height="853" alt="Air Terjun Sipiso-piso di antara lembah hijau" loading="lazy">
+  <div><p class="kick">Sorotan</p><h2>Lembah hijau Sipiso-piso</h2><p class="lead">Air terjun setinggi sekitar 120 meter ini jatuh di antara tebing dan perbukitan Tongging. Singgah di Berastagi yang sejuk, lalu lanjut ke tepian Danau Toba.</p><a class="btn arr" href="paket/berastagi-1-hari.html">Lihat rute 1 hari</a></div>
+</div></section>
+
+<section class="band" id="sewa"><div class="wrap">
   <div class="head">
     <div><p class="kick">Rental mobil</p><h2>Sewa mobil di Medan</h2><p class="lead">Dengan sopir atau lepas kunci, untuk harian, mingguan maupun bulanan.</p></div>
     <div class="tabs" id="rtabs" role="group" aria-label="Jenis sewa"></div>
@@ -155,7 +161,7 @@
     <div class="row"><label>Tanggal mulai<input id="b-date" type="date"></label><label>Jumlah orang<input id="b-pax" type="number" min="1" value="2"></label></div>
     <label>Catatan<textarea id="b-note" rows="3" placeholder="Contoh: jemput di Kualanamu, ingin ke Danau Toba 3 hari"></textarea></label>
     <button class="btn" type="submit">Kirim lewat WhatsApp</button>
-    <div class="msg" id="b-msg" role="status"></div>
+    <div class="msg notranslate" id="b-msg" role="status"></div>
   </form>
 </div></section>
 
@@ -176,13 +182,13 @@
 
 </main>
 <footer class="band"><div class="wrap">
-  <div><a class="logo" href="./"><img src="img/logo-mark.svg" width="58" height="44" alt=""><span><b>Dragon Trans <em>Wisata</em></b><small>TOUR &amp; RENTAL MEDAN</small></span></a><p style="margin-top:14px">PT Dragon Trans Wisata Medan. Jasa rental mobil dan perjalanan wisata di Kota Medan, Sumatera Utara, sejak 2016.</p>
+  <div><a class="logo notranslate" translate="no" href="./"><img src="img/logo-mark.svg" width="58" height="44" alt=""><span><b>Dragon Trans <em>Wisata</em></b><small>TOUR &amp; RENTAL MEDAN</small></span></a><p style="margin-top:14px">PT Dragon Trans Wisata Medan. Jasa rental mobil dan perjalanan wisata di Kota Medan, Sumatera Utara, sejak 2016.</p>
   <ul class="fc"><li><a data-wa="rental" data-msg="saya mau tanya rental mobil." href="https://wa.me/6281322112806?text=Halo%20Dragon%20Trans%20Wisata%2C%20saya%20mau%20tanya%20rental%20mobil." target="_blank" rel="noopener">Rental mobil: 0813-2211-2806</a></li><li><a data-wa="tour" data-msg="saya mau tanya paket tour &amp; wisata." href="https://wa.me/6282167696575?text=Halo%20Dragon%20Trans%20Wisata%2C%20saya%20mau%20tanya%20paket%20tour%20%26%20wisata." target="_blank" rel="noopener">Paket tour: 0821-6769-6575</a></li><li><a href="https://www.instagram.com/dragon_trans_wisata/" target="_blank" rel="noopener">IG @dragon_trans_wisata</a></li><li><a href="https://www.tiktok.com/@dragontranswisata" target="_blank" rel="noopener">TikTok @dragontranswisata</a></li><li>Facebook: Dragon Trans &amp; Tour</li></ul></div>
   <div><h2>Layanan</h2><ul><li><a href="layanan/rental-dengan-sopir.html">Rental mobil dengan sopir</a></li><li><a href="layanan/rental-lepas-kunci.html">Rental mobil lepas kunci</a></li><li><a href="layanan/antar-jemput-bandara.html">Antar-jemput bandara &amp; hotel</a></li><li><a href="layanan/perjalanan-bisnis.html">Transportasi bisnis</a></li><li><a href="layanan/sewa-mingguan-bulanan.html">Sewa mingguan &amp; bulanan</a></li><li><a href="paket.html">Paket tour &amp; wisata</a></li></ul></div>
   <div><h2>Destinasi</h2><ul><li><a href="destinasi/danau-toba.html">Danau Toba</a></li><li><a href="destinasi/samosir.html">Pulau Samosir</a></li><li><a href="destinasi/berastagi.html">Berastagi &amp; Tanah Karo</a></li><li><a href="destinasi/bukit-lawang.html">Bukit Lawang</a></li><li><a href="destinasi/medan.html">Kota Medan</a></li></ul></div>
   <div><h2>Informasi</h2><ul><li><a href="tentang.html">Tentang kami</a></li><li><a href="galeri.html">Galeri</a></li><li><a href="panduan.html">Panduan</a></li><li><a href="tanya-jawab.html">Tanya jawab</a></li><li><a href="syarat.html">Syarat pemesanan</a></li><li><a href="privasi.html">Kebijakan privasi</a></li><li><a href="kontak.html">Kontak</a></li></ul></div>
 </div>
-<div class="copy"><span>© 2026 PT Dragon Trans Wisata Medan. Semua hak dilindungi.</span><a href="kredit-foto.html">Kredit foto</a></div>
+<div class="copy"><span class="notranslate" translate="no">© 2026 PT Dragon Trans Wisata Medan. Semua hak dilindungi.</span><a href="kredit-foto.html">Kredit foto</a></div>
 </footer>
 
 <div class="wapop" id="wapop" hidden><b>Chat WhatsApp</b><a data-wa="rental" data-msg="saya mau tanya rental mobil." href="https://wa.me/6281322112806?text=Halo%20Dragon%20Trans%20Wisata%2C%20saya%20mau%20tanya%20rental%20mobil." target="_blank" rel="noopener">Rental Mobil</a><a data-wa="tour" data-msg="saya mau tanya paket tour &amp; wisata." href="https://wa.me/6282167696575?text=Halo%20Dragon%20Trans%20Wisata%2C%20saya%20mau%20tanya%20paket%20tour%20%26%20wisata." target="_blank" rel="noopener">Paket Tour &amp; Wisata</a></div>
@@ -220,7 +226,7 @@ const V=[
 let svc='driver';
 const drawRent=()=>{
   $('rtabs').innerHTML=Object.keys(SV).map(k=>`<button type="button" aria-pressed="${k===svc}" data-s="${k}">${SV[k]}</button>`).join('');
-  $('fleet').innerHTML=V.map(v=>`<article class="car"><div class="pic"><img class="photo" src="img/unit/${v.img}" alt="${v.n}" loading="lazy"></div><div class="in"><h3>${v.n}</h3><div class="spec">${[...v.x,SV[svc]].map(s=>`<span>${s}</span>`).join('')}</div><div class="row"><a class="btn" href="${waLink('rental',`saya mau sewa ${v.n} (${SV[svc].toLowerCase()}). Mohon info harga dan ketersediaannya.`)}" target="_blank" rel="noopener">Tanya harga</a><a class="btn line" href="rental/${v.u}.html">Detail<span class="vh"> ${v.n}</span></a></div></div></article>`).join('');
+  $('fleet').innerHTML=V.map(v=>`<article class="car"><div class="pic"><img class="photo" src="img/unit/${v.img}" alt="${v.n}" loading="lazy"></div><div class="in"><h3 class="notranslate">${v.n}</h3><div class="spec">${[...v.x,SV[svc]].map(s=>`<span>${s}</span>`).join('')}</div><div class="row"><a class="btn" href="${waLink('rental',`saya mau sewa ${v.n} (${SV[svc].toLowerCase()}). Mohon info harga dan ketersediaannya.`)}" target="_blank" rel="noopener">Tanya harga</a><a class="btn line" href="rental/${v.u}.html">Detail<span class="vh"> ${v.n}</span></a></div></div></article>`).join('');
 };
 $('rtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){svc=b.dataset.s;drawRent()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){svc=a.dataset.svc;drawRent()}});
@@ -260,7 +266,7 @@ $('fq').innerHTML=[
 
 /* ---------- form pemesanan: otomatis ke nomor yang sesuai ---------- */
 const NEED={rental:['Rental mobil dengan sopir','Rental mobil lepas kunci','Antar-jemput bandara / hotel','Transportasi bisnis / luar kota'],tour:P.map(p=>p.t)};
-$('b-int').innerHTML=Object.entries({rental:'Rental Mobil',tour:'Paket Tour & Wisata'}).map(([k,l])=>`<optgroup label="${l}">${NEED[k].map(t=>`<option data-k="${k}">${t}</option>`).join('')}</optgroup>`).join('');
+$('b-int').innerHTML=Object.entries({rental:'Rental Mobil',tour:'Paket Tour & Wisata'}).map(([k,l])=>`<optgroup label="${l}">${NEED[k].map(t=>`<option data-k="${k}" value="${t}">${t}</option>`).join('')}</optgroup>`).join('');
 $('pesan').addEventListener('submit',e=>{
   e.preventDefault();
   const k=$('b-int').selectedOptions[0].dataset.k;

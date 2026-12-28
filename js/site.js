@@ -24,6 +24,7 @@ const I={
 };
 I.cal='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
 I.pin='<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>';
+I.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/>';
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=ico(e.dataset.i)});
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa,a.dataset.msg)});
@@ -34,10 +35,41 @@ $('wa-float').addEventListener('click',()=>pop($('wapop').hidden));
 document.addEventListener('click',e=>{if(!e.target.closest('#wa-float'))pop(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pop(false)});
 
-/* ---------- menu HP ---------- */
+/* ---------- menu HP: meringkas sendiri bila menu tidak muat (juga saat diterjemahkan) ---------- */
 {
+const h=$('hdr'),muat=()=>{const buka=$('menu').classList.contains('open');h.classList.remove('ringkas');const w=h.firstElementChild;h.classList.toggle('ringkas',innerWidth<=1060||$('menu').scrollWidth>$('menu').clientWidth+1||w.scrollWidth>w.clientWidth+1);if(buka&&!h.classList.contains('ringkas'))$('menu').classList.remove('open')};
+let t;const nanti=()=>{clearTimeout(t);t=setTimeout(muat,60)};
+muat();addEventListener('resize',muat);document.fonts?.ready.then(muat);
+new MutationObserver(nanti).observe(h.firstElementChild,{childList:true,subtree:true,characterData:true});
 const b=$('burger'),m=$('menu'),buka=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
 b.addEventListener('click',()=>buka(!m.classList.contains('open')));
 document.addEventListener('click',e=>{if(!e.target.closest('#hdr')||e.target.closest('#menu a'))buka(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')buka(false)});
+}
+
+/* ---------- pilihan bahasa (Google Translate) ----------
+   Skrip Google baru dimuat setelah pengunjung memilih bahasa lain.
+   Pilihannya disimpan di cookie "googtrans" yang dibaca Google. */
+{
+const pilih=$('lang'),kode=()=>(document.cookie.match(/(?:^|; )googtrans=\/id\/([\w-]+)/)||[])[1]||'id';
+const tandai=k=>{pilih.value=k;$('lang-kode').textContent=k.slice(0,2).toUpperCase()};
+const hapus=()=>{
+  const h='googtrans=; path=/; max-age=0',b=location.hostname.split('.');
+  document.cookie=h;
+  for(;b.length>1;b.shift())document.cookie=`${h}; domain=.${b.join('.')}`;
+};
+const muat=()=>{
+  const d=document.createElement('div');d.id='gt';d.hidden=true;document.body.append(d);
+  window.mulaiTerjemah=()=>new google.translate.TranslateElement({pageLanguage:'id',includedLanguages:[...pilih.options].map(o=>o.value).join(','),autoDisplay:false},'gt');
+  const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=mulaiTerjemah';
+  s.onerror=()=>tandai('id');document.head.append(s);
+};
+if(![...pilih.options].some(o=>o.value===kode()))hapus();
+tandai(kode());
+if(kode()!=='id')muat();
+pilih.addEventListener('change',()=>{
+  const k=pilih.value,asal=kode()==='id';hapus();
+  if(k!=='id')document.cookie=`googtrans=/id/${k}; path=/; max-age=31536000; samesite=lax`;
+  if(asal&&k!=='id'){tandai(k);muat()}else location.reload();
+});
 }

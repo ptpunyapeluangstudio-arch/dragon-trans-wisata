@@ -18,13 +18,14 @@ HALAMAN = []
 
 MENU = [("index.html", "Beranda"), ("layanan.html", "Layanan"), ("paket.html", "Paket tour"), ("rental-mobil.html", "Rental mobil"), ("destinasi.html", "Destinasi"), ("tentang.html", "Tentang"), ("kontak.html", "Kontak")]
 LAIN = [("galeri.html", "Galeri"), ("panduan.html", "Panduan"), ("tanya-jawab.html", "Tanya jawab")]
+BAHASA = [("id", "Indonesia"), ("en", "English"), ("ms", "Bahasa Melayu"), ("zh-CN", "中文（简体）"), ("ja", "日本語"), ("nl", "Nederlands")]
 INDUK = {"layanan": "layanan.html", "paket": "paket.html", "rental": "rental-mobil.html", "destinasi": "destinasi.html", "panduan": "panduan.html"}
 
 def li(items):
     return "".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in items)
 
 def logo():
-    return '<a class="logo" href="index.html"><img src="img/logo-mark.svg" width="58" height="44" alt=""><span><b>Dragon Trans <em>Wisata</em></b><small>TOUR &amp; RENTAL MEDAN</small></span></a>'
+    return '<a class="logo notranslate" translate="no" href="index.html"><img src="img/logo-mark.svg" width="58" height="44" alt=""><span><b>Dragon Trans <em>Wisata</em></b><small>TOUR &amp; RENTAL MEDAN</small></span></a>'
 
 def header(aktif, pesan):
     a = lambda u, t, c="": f'<a href="{u}"{c}{" aria-current=page" if u == aktif else ""}>{e(t)}</a>'
@@ -32,7 +33,8 @@ def header(aktif, pesan):
 <header id="hdr"><div class="wrap">
   {logo()}
   <nav id="menu" aria-label="Menu utama">{"".join(a(u, t) for u, t in MENU)}{"".join(a(u, t, ' class="mo"') for u, t in LAIN)}</nav>
-  <a class="btn arr" href="{pesan}">Pesan<span class="hs">&nbsp;sekarang</span></a>
+  <a class="btn arr" href="{pesan}">Pesan sekarang</a>
+  <div class="lang notranslate" translate="no"><i data-i="globe"></i><b id="lang-kode">ID</b><select id="lang" aria-label="Bahasa / Language">{"".join(f'<option value="{k}">{n}</option>' for k, n in BAHASA)}</select></div>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>'''
 
@@ -45,7 +47,7 @@ def footer():
   <div><h2>Destinasi</h2><ul>{li([(f"destinasi/{d['u']}.html", d["t"]) for d in DESTINASI])}</ul></div>
   <div><h2>Informasi</h2><ul>{li([("tentang.html", "Tentang kami")] + LAIN + [("syarat.html", "Syarat pemesanan"), ("privasi.html", "Kebijakan privasi"), ("kontak.html", "Kontak")])}</ul></div>
 </div>
-<div class="copy"><span>© 2026 PT Dragon Trans Wisata Medan. Semua hak dilindungi.</span><a href="kredit-foto.html">Kredit foto</a></div>
+<div class="copy"><span class="notranslate" translate="no">© 2026 PT Dragon Trans Wisata Medan. Semua hak dilindungi.</span><a href="kredit-foto.html">Kredit foto</a></div>
 </footer>
 
 <div class="wapop" id="wapop" hidden><b>Chat WhatsApp</b><a data-wa="rental" data-msg="saya mau tanya rental mobil." target="_blank" rel="noopener">Rental Mobil</a><a data-wa="tour" data-msg="saya mau tanya paket tour &amp; wisata." target="_blank" rel="noopener">Paket Tour &amp; Wisata</a></div>
@@ -55,6 +57,8 @@ def footer():
 NOMOR = dict(re.findall(r"(rental|tour):\{n:'(\d+)'", open("js/site.js", encoding="utf-8").read()))
 def wa(s):
     """Isi href tombol WhatsApp supaya tetap berfungsi tanpa JavaScript."""
+    # nilai pilihan form tetap berbahasa Indonesia walau halamannya diterjemahkan
+    s = re.sub(r"<option((?:(?! value=)[^>])*)>([^<$]*)</option>", lambda m: f'<option{m[1]} value="{m[2]}">{m[2]}</option>', s)
     s = re.sub(r'(<a\b[^>]*?) href="https://wa\.me/[^"]*"([^>]*data-wa=)', r"\1\2", s)
     return re.sub(r'data-wa="(\w+)" data-msg="([^"]*)"(?: href="https://wa\.me/[^"]*")?', lambda m: f'{m[0].split(" href=")[0]} href="https://wa.me/{NOMOR[m[1]]}?text={quote("Halo Dragon Trans Wisata, " + html.unescape(m[2]))}"', s)
 
@@ -139,7 +143,7 @@ def tempat(keys, tanpa=None):
     return f'<div class="stops">{s}</div>'
 def langkah(items): return '<ol class="steps">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in items) + "</ol>"
 def kmobil(m):
-    return f'<article class="car"><a class="pic" href="rental/{m["u"]}.html" tabindex="-1" aria-hidden="true"><img class="photo" src="img/unit/{m["foto"]}.jpg" alt="" loading="lazy"></a><div class="in"><h3>{e(m["n"])}</h3><div class="spec"><span>{m["kursi"]}</span><span>{m["tipe"]}</span></div><div class="row"><a class="btn" data-wa="rental" data-msg="saya mau sewa {e(m["n"])}. Mohon info harga dan ketersediaannya." target="_blank" rel="noopener">Tanya harga</a><a class="btn line" href="rental/{m["u"]}.html">Detail<span class="vh"> {e(m["n"])}</span></a></div></div></article>'
+    return f'<article class="car"><a class="pic" href="rental/{m["u"]}.html" tabindex="-1" aria-hidden="true"><img class="photo" src="img/unit/{m["foto"]}.jpg" alt="" loading="lazy"></a><div class="in"><h3 class="notranslate">{e(m["n"])}</h3><div class="spec"><span>{m["kursi"]}</span><span>{m["tipe"]}</span></div><div class="row"><a class="btn" data-wa="rental" data-msg="saya mau sewa {e(m["n"])}. Mohon info harga dan ketersediaannya." target="_blank" rel="noopener">Tanya harga</a><a class="btn line" href="rental/{m["u"]}.html">Detail<span class="vh"> {e(m["n"])}</span></a></div></div></article>'
 NOTE = '<p class="note" style="margin-top:16px">Foto unit sebagai contoh. Pilihan mobil, ketersediaan dan harga dikonfirmasi admin. Lepas kunci berlaku sesuai ketentuan.</p>'
 
 F_TOUR = '''<div class="row"><label>Tanggal mulai<input type="date" data-l="Tanggal mulai"></label><label>Jumlah orang<input type="number" min="1" value="2" data-l="Jumlah orang"></label></div>
@@ -162,7 +166,7 @@ def form(k, judul, subject, fields, bungkus=True):
     <label>Nama<input type="text" id="a-name" required autocomplete="name" placeholder="Nama lengkap"></label>
     {fields}
     <button class="btn" type="submit">Kirim lewat WhatsApp</button>
-    <div class="msg" id="a-msg" role="status"></div>
+    <div class="msg notranslate" id="a-msg" role="status"></div>
   </form>'''
     return f"<aside>{f}</aside>" if bungkus else f
 
@@ -200,7 +204,7 @@ for m in MOBIL:
     page(f'rental/{m["u"]}.html', f'Sewa {m["n"]} di Medan', m["lead"] + " Tersedia dengan sopir atau lepas kunci di Medan.", f'img/unit/{m["foto"]}.jpg', f'''<section class="carhero"><div class="wrap">
   {crumb(m["n"], ("rental-mobil.html", "Rental mobil"))}
   <div class="in"><div class="pic"><img src="img/unit/{m["foto"]}.jpg" width="800" height="500" alt="{e(m["n"])}" fetchpriority="high"></div>
-  <div><p class="kick">Rental mobil Medan</p><h1>{e(m["n"])}</h1><p class="lead">{e(m["lead"])}</p>
+  <div><p class="kick">Rental mobil Medan</p><h1 class="notranslate">{e(m["n"])}</h1><p class="lead">{e(m["lead"])}</p>
   {chips([m["kursi"], m["tipe"], "Dengan sopir", "Lepas kunci"])}
   <div class="cta"><a class="btn green" data-wa="rental" data-msg="saya mau sewa {e(m["n"])}. Mohon info harga dan ketersediaannya." target="_blank" rel="noopener">Tanya harga di WhatsApp</a></div>
   <p class="note" style="margin:16px 0 0">Foto unit sebagai contoh. Ketersediaan dan harga dikonfirmasi admin.</p></div></div>
@@ -254,7 +258,7 @@ visi = re.search(r'<div class="wrap vm">(.*?)</div></section>', idx, re.S)[1]
 ALASAN = [("clock", "Berpengalaman sejak 2016", "Memiliki pengalaman dalam melayani kebutuhan transportasi dan perjalanan wisata."), ("shield", "Terpercaya", "Dipercaya pelanggan dan mitra travel agent dalam maupun luar negeri."), ("users", "Layanan profesional", "Mengutamakan kualitas pelayanan dan kenyamanan pelanggan."), ("map", "Layanan fleksibel", "Solusi perjalanan untuk pribadi, keluarga, bisnis maupun rombongan."), ("tag", "Harga kompetitif", "Pilihan layanan yang dapat disesuaikan dengan kebutuhan dan anggaran."), ("chat", "Pelayanan responsif", "Siap membantu kebutuhan perjalanan dan konsultasi pelanggan.")]
 page("tentang.html", "Tentang Kami", "PT Dragon Trans Wisata Medan, perusahaan jasa transportasi dan perjalanan wisata di Medan sejak 2016.", "img/samosir.jpg",
  hero("Tentang kami", "Perusahaan jasa transportasi dan perjalanan wisata di Kota Medan sejak 2016.", "danau-toba", h1="PT Dragon Trans Wisata Medan", kecil=True)
- + '<section class="band"><div class="wrap duo"><img src="img/samosir.jpg" alt="Rumah adat Batak di Samosir" loading="lazy"><div><p class="kick">Profil perusahaan</p><h2>Solusi perjalanan dari Kota Medan</h2>' + "".join(f'<p class="lead">{e(t)}</p>' for t in ["PT Dragon Trans Wisata Medan merupakan perusahaan jasa transportasi dan perjalanan wisata (travel agent) terpercaya yang berlokasi di Kota Medan, Sumatera Utara. Berdiri sejak tahun 2016, kami telah mendapatkan kepercayaan dari berbagai pelanggan serta mitra travel agent, baik dari dalam maupun luar negeri.", "Kami hadir sebagai solusi perjalanan bagi individu, keluarga, perusahaan, maupun rombongan wisata. Mulai dari transportasi harian, perjalanan bisnis, penjemputan bandara, hingga wisata domestik dan internasional.", "Kepuasan pelanggan adalah prioritas kami. Kami terus berupaya menjadi mitra perjalanan yang dapat diandalkan."]) + "</div></div></section>"
+ + '<section class="band"><div class="wrap duo"><img class="kuas" src="img/samosir.jpg" alt="Rumah adat Batak di Samosir" loading="lazy"><div><p class="kick">Profil perusahaan</p><h2>Solusi perjalanan dari Kota Medan</h2>' + "".join(f'<p class="lead">{e(t)}</p>' for t in ["PT Dragon Trans Wisata Medan merupakan perusahaan jasa transportasi dan perjalanan wisata (travel agent) terpercaya yang berlokasi di Kota Medan, Sumatera Utara. Berdiri sejak tahun 2016, kami telah mendapatkan kepercayaan dari berbagai pelanggan serta mitra travel agent, baik dari dalam maupun luar negeri.", "Kami hadir sebagai solusi perjalanan bagi individu, keluarga, perusahaan, maupun rombongan wisata. Mulai dari transportasi harian, perjalanan bisnis, penjemputan bandara, hingga wisata domestik dan internasional.", "Kepuasan pelanggan adalah prioritas kami. Kami terus berupaya menjadi mitra perjalanan yang dapat diandalkan."]) + "</div></div></section>"
  + f'<section class="band deals-band"><div class="wrap vm">{visi}</div></section>'
  + band(head("Mengapa memilih kami", "Perjalanan di tangan yang tepat") + '<div class="why">' + "".join(f'<div class="sv"><i data-i="{i}"></i><h3>{e(t)}</h3><p>{e(x)}</p></div>' for i, t, x in ALASAN) + "</div>") + AJAK)
 
